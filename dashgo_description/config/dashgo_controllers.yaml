@@ -1,0 +1,55 @@
+# ros2_control configuration for the Dashgo B1
+# controller_manager loads two controller plugins:
+#   joint_state_broadcaster : publishes /joint_states from the hardware state interfaces
+#   diff_drive_controller   : subscribes ~/cmd_vel (geometry_msgs/TwistStamped),
+#                             writes wheel velocity commands, publishes ~/odom and the odom->base_link TF
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz, the real-time control loop (read -> update -> write)
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["leftWheel"]
+    right_wheel_names: ["rightWheel"]
+
+    wheel_separation: 0.330
+    wheel_radius: 0.062
+    wheel_separation_multiplier: 1.0
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
+
+    publish_rate: 50.0
+    odom_frame_id: odom
+    base_frame_id: base_link
+    pose_covariance_diagonal: [0.001, 0.001, 1000000.0, 1000000.0, 1000000.0, 0.01]
+    twist_covariance_diagonal: [0.001, 0.001, 1000000.0, 1000000.0, 1000000.0, 0.01]
+
+    open_loop: false          # odometry from the wheel encoders (state interfaces)
+    position_feedback: true
+    enable_odom_tf: true
+
+    cmd_vel_timeout: 0.5      # s, the robot stops if commands stop arriving (safety)
+    publish_limited_velocity: true   # publishes ~/cmd_vel_out after the limiters
+
+    # Limits applied inside the controller.
+    # S5 TODO(student): these values were tuned for the EMPTY robot. A payload
+    # lowers the real acceleration capability (a_max ~ F_max / m_total).
+    linear.x.has_velocity_limits: true
+    linear.x.has_acceleration_limits: true
+    linear.x.max_velocity: 0.7
+    linear.x.min_velocity: -0.7
+    linear.x.max_acceleration: 2.0
+    linear.x.min_acceleration: -2.0
+
+    angular.z.has_velocity_limits: true
+    angular.z.has_acceleration_limits: true
+    angular.z.max_velocity: 2.0
+    angular.z.min_velocity: -2.0
+    angular.z.max_acceleration: 6.0
+    angular.z.min_acceleration: -6.0

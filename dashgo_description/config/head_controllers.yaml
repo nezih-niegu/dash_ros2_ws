@@ -1,0 +1,26 @@
+# Head controllers for the control projects.
+#   P1/P3/P4: the book's architecture -> your node sends trajectories to head_controller (JTC)
+#   P2:       your own controller plugin claims the position interfaces directly
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    head_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+head_controller:
+  ros__parameters:
+    joints: [head_pan_joint, head_tilt_joint]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_partial_joints_goal: false
+    open_loop_control: false
+    # P1: we stream one-period trajectories that end moving (velocity = PID output).
+    # Jazzy rejects those by default ("Velocity of last trajectory point ... is not zero").
+    allow_nonzero_velocity_at_trajectory_end: true
+    constraints:
+      stopped_velocity_tolerance: 0.0
+      goal_time: 0.0

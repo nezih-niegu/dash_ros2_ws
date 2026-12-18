@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control description of the Dashgo B1.
+
+  The hardware interface exposes, for each wheel joint:
+     command interface : velocity  [rad/s]
+     state interfaces  : position  [rad], velocity [rad/s]
+  diff_drive_controller (a controller plugin loaded by controller_manager)
+  converts a TwistStamped into these two wheel velocity commands.
+
+  sim_mode = mock   -> mock_components/GenericSystem (no physics, perfect wheels)
+  sim_mode = gazebo -> gz_ros2_control/GazeboSimSystem (Gazebo Harmonic physics)
+  A real robot would load its own driver plugin here; nothing else changes.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="dashgo_ros2_control" params="sim_mode controllers_file passenger:=false">
+
+    <ros2_control name="DashgoB1System" type="system">
+      <hardware>
+        <xacro:if value="${sim_mode == 'mock'}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <!-- integrate the commanded velocity to produce the position state -->
+          <param name="calculate_dynamics">true</param>
+        </xacro:if>
+        <xacro:if value="${sim_mode == 'gazebo'}">
+          <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </xacro:if>
+      </hardware>
+
+      <xacro:macro name="wheel_joint" params="name">
+        <joint name="${name}">
+          <command_interface name="velocity">
+            <param name="min">-12.0</param>
+            <param name="max">12.0</param>
+          </command_interface>
+          <state_interface name="position"/>
+          <state_interface name="velocity"/>
+        </joint>
+      </xacro:macro>
+      <xacro:wheel_joint name="leftWheel"/>
+      <xacro:wheel_joint name="rightWheel"/>
+
+      <!-- passenger sway: STATE ONLY (nobody commands the person). The
+           joint_state_broadcaster publishes them on /joint_states so the
+           mission can measure how much the passenger leans. -->
+      <xacro:if value="${passenger}">
+        <joint name="passenger_sway_pitch">
+          <state_interface name="position"/>
+          <state_interface name="velocity"/>
+        </joint>
+        <joint name="passenger_sway_roll">
+          <state_interface name="position"/>
+          <state_interface name="velocity"/>
+        </joint>
+      </xacro:if>
+    </ros2_control>
+
+    <xacro:if value="${sim_mode == 'gazebo'}">
+      <gazebo>
+        <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+          <parameters>${controllers_file}</parameters>
+        </plugin>
+      </gazebo>
+    </xacro:if>
+
+  </xacro:macro>
+</robot>
