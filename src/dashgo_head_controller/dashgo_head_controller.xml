@@ -1,0 +1,7 @@
+<library path="dashgo_head_controller">
+  <class name="dashgo_head_controller/HeadTrackingController"
+         type="dashgo_head_controller::HeadTrackingController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Project 2: pan-tilt tracking PID + feed-forward on position interfaces.</description>
+  </class>
+</library>

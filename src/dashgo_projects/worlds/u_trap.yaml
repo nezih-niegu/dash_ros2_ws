@@ -1,0 +1,6 @@
+# A U-shaped wall between the start (0, 0) and the goal (4, 0): the local-minimum trap (P5)
+segments:
+  - [2.0, -1.0, 2.0,  1.0]
+  - [2.0,  1.0, 1.2,  1.0]
+  - [2.0, -1.0, 1.2, -1.0]
+circles: []

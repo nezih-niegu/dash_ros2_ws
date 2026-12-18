@@ -1,0 +1,8 @@
+# Project 8: patrol behaviour tree
+patrol:
+  ros__parameters:
+    waypoints: [4.0, 0.0, 4.0, 4.0, 0.0, 4.0]   # x0, y0, x1, y1, ... in odom
+    recharge_point: [0.0, 0.0]
+    world_frame: odom
+    battery_k_move: 3.0    # [% per metre]
+    battery_k_idle: 0.4    # [% per second]

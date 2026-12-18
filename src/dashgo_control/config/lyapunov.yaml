@@ -1,0 +1,14 @@
+lyapunov_controller:
+  ros__parameters:
+    mode: pose          # point | pose | naive
+    control_rate: 50.0
+    k_rho: 0.4
+    k_alpha: 1.5
+    h_beta: 1.0
+    v_max: 0.5
+    w_max: 1.5
+    goal_x: 2.0
+    goal_y: 1.0
+    goal_theta: 1.5708
+    position_tolerance: 0.02
+    heading_tolerance: 0.03

@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!--
+  Session 1 practice: "This is the Dashgo... oops."
+
+  This URDF loads, but its TRANSFORMATIONS are wrong. Open it in RViz2:
+    ros2 launch dashgo_description display.launch.py model:=dashgo_b1_broken.urdf
+  and fix it, one transformation at a time, until it matches the real robot:
+
+    FIX 1  chassis_joint origin    the chassis mesh has its origin in the middle of the body
+                                   (its lowest point is at z = -0.111 m): lift it so it sits on the floor
+    FIX 2  wheel joint origins     the wheel axle is 0.062 m above the floor (= the wheel radius)
+    FIX 3  wheel visual rpy        the wheel mesh already has its axle along y: do not roll it
+    FIX 4  wheel joint axis        a wheel spins about its axle (y), not about z
+    FIX 5  base_link               the kinematic model turns the robot about the axle midpoint:
+                                   put base_link there (move the chassis back by 0.110026 m instead)
+
+  Check every fix with: RViz2 (RobotModel + TF), the joint_state_publisher_gui sliders,
+  and  ros2 run tf2_ros tf2_echo base_link wl_link
+  The corrected model is dashgo_b1.urdf.xacro.
+-->
+<robot name="dashgo_b1_broken">
+
+  <link name="base_link"/>
+
+  <!-- FIX 1: z = 0 puts the middle of the body on the floor -->
+  <joint name="chassis_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="chassis">
+    <visual>
+      <geometry><mesh filename="package://dashgo_description/meshes/EAIbot_B1.stl"/></geometry>
+      <material name="dashgo_red"><color rgba="0.85 0.12 0.10 1.0"/></material>
+    </visual>
+  </link>
+
+  <link name="wl_link">
+    <visual>
+      <!-- FIX 3: this roll lays the wheel flat -->
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><mesh filename="package://dashgo_description/meshes/Wheel.stl"/></geometry>
+      <material name="dark"><color rgba="0.15 0.15 0.15 1.0"/></material>
+    </visual>
+  </link>
+
+  <link name="wr_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><mesh filename="package://dashgo_description/meshes/Wheel.stl"/></geometry>
+      <material name="dark"><color rgba="0.15 0.15 0.15 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- FIX 2 + FIX 4 (+ FIX 5): wheel centres on the floor, spinning about z -->
+  <joint name="leftWheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="wl_link"/>
+    <origin xyz="0.110026 0.165 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="rightWheel" type="continuous">
+    <parent link="base_link"/>
+    <child link="wr_link"/>
+    <origin xyz="0.110026 -0.165 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+</robot>

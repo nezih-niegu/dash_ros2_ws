@@ -1,0 +1,24 @@
+# Session 5 challenge parameters. Hand in this file together with your CSV logs.
+# The baseline gains below were tuned on the EMPTY robot: they pass with 0 kg
+# and FAIL with a 50 kg payload. Your job is to make all payloads pass.
+dashgo_mission:
+  ros__parameters:
+    cmd_vel_stamped: true       # diff_drive_controller expects TwistStamped in Jazzy
+    control_rate: 50.0
+    v_max: 0.7
+    w_max: 2.0
+    # x [m], y [m], theta [rad] of each delivery stop
+    waypoints: [1.5, 0.0, 0.0,
+                1.5, 1.5, 1.5708,
+                0.0, 1.5, 3.1416,
+                0.0, 0.0, -1.5708]
+    k_rho: 1.5
+    k_alpha: 5.0
+    h_beta: 1.0
+    gain_scale: 1.0             # TODO(student): schedule with the payload
+    position_tolerance: 0.03    # m
+    heading_tolerance_deg: 3.0
+    dwell_time: 1.0             # s stopped inside the tolerance = delivered
+    time_limit: 45.0            # s for the whole mission
+    payload_mass: 0.0           # set by the launch file (only used for the log)
+    log_dir: "~/dashgo_runs"

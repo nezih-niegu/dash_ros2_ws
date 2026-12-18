@@ -1,0 +1,8 @@
+# Open floor with three posts 0.3 m from the square path (P7 safety layer).
+# Without the safety layer the Dashgo (radius 0.21 m) clips them.
+# A post exactly on the path is a deadlock (no sideways force): try [1.0, 0.0, 0.12].
+segments: []
+circles:
+  - [1.05, 0.30, 0.12]
+  - [1.70, 1.2, 0.12]
+  - [0.9, 1.70, 0.12]

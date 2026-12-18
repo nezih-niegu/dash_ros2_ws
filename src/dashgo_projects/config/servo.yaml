@@ -1,0 +1,23 @@
+# Capstone (P8): find an object with the camera and servo to it
+find_and_reach:
+  ros__parameters:
+    # search route (odom): straight legs that never cross a wall (the planner is a straight line)
+    waypoints: [2.0, -1.0, 5.0, -1.0, 5.5, 1.5, 3.5, 0.0, 1.0, 0.5, 1.0, 2.8]
+    world_frame: odom
+visual_servo:
+  ros__parameters:
+    k_rho: 0.6
+    k_beta: 1.5
+    v_max: 0.3
+    w_max: 1.0
+    object_radius: 0.08
+    tolerance_distance: 0.05
+    tolerance_bearing: 0.06
+    settle_time: 1.0
+object_localizer:
+  ros__parameters:
+    object_radius: 0.08
+    pixel_noise: 2.0     # effective, see P3
+    size_noise: 0.05
+    process_noise: 0.001
+    max_consecutive_rejections: 10

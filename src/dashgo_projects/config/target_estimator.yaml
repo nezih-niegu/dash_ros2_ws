@@ -1,0 +1,7 @@
+# Project 3: Kalman filter of the target bearing
+target_estimator:
+  ros__parameters:
+    process_noise: 0.5    # q [rad^2/s^3]: how hard the target may accelerate (tune it!)
+    pixel_noise: 1.5      # [px] -> R = (pixel_noise / fx)^2
+    nis_gate: 11.8        # chi-square 2 dof, 99.7 %
+    timeout: 1.0          # [s] without detections -> reset

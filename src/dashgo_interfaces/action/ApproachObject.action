@@ -1,0 +1,16 @@
+# Capstone (P8): drive to the object the camera sees and stop at a stand-off distance, facing it.
+# Goal
+float64 standoff        # [m] distance to keep from the object (centre)
+string mode             # "ibvs" (features from the image) | "pbvs" (estimated position in odom)
+---
+# Result
+bool reached
+float64 distance        # [m] final distance to the object (from the estimate)
+float64 bearing         # [rad] final bearing of the object in base_link
+string message
+---
+# Feedback
+float64 distance
+float64 bearing
+float64 lyapunov        # V = 1/2 (rho - d*)^2 + 1/2 beta^2
+bool visible            # the camera sees it right now

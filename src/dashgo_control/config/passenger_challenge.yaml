@@ -1,0 +1,22 @@
+# Session 5: nervous passenger challenge. Hand in this file + your CSV logs.
+passenger_challenge:
+  ros__parameters:
+    control_rate: 100.0
+    # TODO(student): your state-feedback gains for z = [e_s, e_v, theta, theta_dot]
+    #   du = -K z.  All zeros = no balance controller = the passenger falls.
+    K: [0.0, 0.0, 0.0, 0.0]
+    # optional: your Lyapunov matrix P (16 numbers, row major) to publish V = z'Pz
+    lyapunov_P: [0.0]
+    e_max: 0.35            # reference governor on the position error [m]
+    v_cmd_max: 0.7
+    targets: [2.0, 0.0,    # deliver him here first...
+              2.0, 1.5]    # ...then here (a 90 deg turn in between)
+    catch_time: 10.0       # s holding the start point (he gets scared at ~3 s)
+    dwell_time: 5.0        # s balanced at each target
+    v_ref_max: 0.35
+    a_ref_max: 0.15
+    position_tolerance: 0.15
+    sway_limit_deg: 8.0
+    fall_angle_deg: 12.0
+    time_limit: 120.0
+    log_dir: "~/dashgo_runs"

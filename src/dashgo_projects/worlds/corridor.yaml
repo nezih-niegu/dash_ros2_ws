@@ -1,0 +1,5 @@
+# 1.2 m wide corridor, 8 m long, start at (0, 0.25) off-centre (P5)
+segments:
+  - [-1.0, -0.6, 8.0, -0.6]
+  - [-1.0,  0.6, 8.0,  0.6]
+circles: []

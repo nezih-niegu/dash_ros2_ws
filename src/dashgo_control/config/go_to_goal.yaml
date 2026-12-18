@@ -1,0 +1,10 @@
+go_to_goal:
+  ros__parameters:
+    control_rate: 50.0
+    kv: 0.5
+    kw: 1.5
+    v_max: 0.5
+    w_max: 1.5
+    tolerance: 0.03
+    # square of 1.5 m: x1, y1, x2, y2, ...
+    waypoints: [1.5, 0.0, 1.5, 1.5, 0.0, 1.5, 0.0, 0.0]

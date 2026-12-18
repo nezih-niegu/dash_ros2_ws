@@ -1,0 +1,21 @@
+# Project 2: your controller plugin replaces head_tracker + joint_trajectory_controller.
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz: update() is called every 10 ms in the real-time loop
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    head_tracking_controller:
+      type: dashgo_head_controller/HeadTrackingController
+
+head_tracking_controller:
+  ros__parameters:
+    joints: [head_pan_joint, head_tilt_joint]
+    kp: 4.0
+    ki: 0.0
+    kd: 0.0
+    tf: 0.02
+    u_max: 2.5
+    feedforward: true
+    reference_timeout: 0.5
