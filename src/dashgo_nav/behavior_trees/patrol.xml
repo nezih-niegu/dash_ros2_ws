@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!-- Project 8: patrol with battery supervision (after the book's br2_bt_patrolling).
+     ReactiveSequence: BatteryOK is ticked again on EVERY tick, before the running branch.
+     When it fails, the running FollowPath is halted (its goal cancelled) and the Fallback
+     sends the robot to the dock. -->
+<root BTCPP_format="4" main_tree_to_execute="Patrol">
+  <BehaviorTree ID="Patrol">
+    <KeepRunningUntilFailure>
+      <ReactiveSequence>
+        <Fallback>
+          <BatteryOK min_level="25.0"/>
+          <Sequence>
+            <GetWaypoint wp_id="recharge" waypoint="{dock}"/>
+            <FollowPath goal="{dock}" advance="false"/>
+            <Recharge rate="25.0"/>
+          </Sequence>
+        </Fallback>
+        <Sequence>
+          <GetWaypoint wp_id="next" waypoint="{wp}"/>
+          <Fallback>
+            <FollowPath goal="{wp}" advance="true"/>
+            <SkipWaypoint/>   <!-- the path follower gave up (no progress): next one -->
+          </Fallback>
+          <LookAround duration="2.0"/>
+        </Sequence>
+      </ReactiveSequence>
+    </KeepRunningUntilFailure>
+  </BehaviorTree>
+</root>

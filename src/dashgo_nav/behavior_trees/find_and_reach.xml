@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Capstone (P8): find the object with the camera, then servo to it.
+     ReactiveFallback: ObjectSeen is ticked again on every tick; as soon as it succeeds the
+     search branch is halted (FollowPath goal cancelled, LookAround stopped).
+     If ApproachObject fails (the object was lost), RetryUntilSuccessful searches again. -->
+<root BTCPP_format="4" main_tree_to_execute="FindAndReach">
+  <BehaviorTree ID="FindAndReach">
+    <RetryUntilSuccessful num_attempts="5">
+      <Sequence>
+        <ReactiveFallback>
+          <ObjectSeen min_time="0.6" max_age="0.5"/>
+          <KeepRunningUntilFailure>
+            <Sequence>
+              <GetWaypoint wp_id="next" waypoint="{wp}"/>
+              <Fallback>
+                <FollowPath goal="{wp}" advance="true"/>
+                <SkipWaypoint/>
+              </Fallback>
+              <LookAround duration="5.0"/>
+            </Sequence>
+          </KeepRunningUntilFailure>
+        </ReactiveFallback>
+        <ApproachObject standoff="0.6" mode="{mode}"/>
+      </Sequence>
+    </RetryUntilSuccessful>
+  </BehaviorTree>
+</root>

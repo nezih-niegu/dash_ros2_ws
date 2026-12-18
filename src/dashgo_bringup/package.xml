@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dashgo_bringup</name>
+  <version>1.0.0</version>
+  <description>Launch files for the five Dashgo B1 ROS 2 practical sessions</description>
+  <maintainer email="instructor@example.com">Course instructor</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <exec_depend>dashgo_description</exec_depend>
+  <exec_depend>dashgo_sim</exec_depend>
+  <exec_depend>dashgo_control</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>diff_drive_controller</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>gz_ros2_control</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

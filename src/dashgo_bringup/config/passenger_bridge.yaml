@@ -1,0 +1,27 @@
+# ros_gz_bridge configuration for Session 5
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+# nervous passenger torques -> ApplyJointForce systems in the passenger model
+- ros_topic_name: "/passenger/sway_pitch_torque"
+  gz_topic_name: "/model/dashgo_b1/joint/passenger_sway_pitch/cmd_force"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/passenger/sway_roll_torque"
+  gz_topic_name: "/model/dashgo_b1/joint/passenger_sway_roll/cmd_force"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/passenger/left_arm_torque"
+  gz_topic_name: "/model/dashgo_b1/joint/passenger_left_arm_joint/cmd_force"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ
+- ros_topic_name: "/passenger/right_arm_torque"
+  gz_topic_name: "/model/dashgo_b1/joint/passenger_right_arm_joint/cmd_force"
+  ros_type_name: "std_msgs/msg/Float64"
+  gz_type_name: "gz.msgs.Double"
+  direction: ROS_TO_GZ

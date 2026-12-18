@@ -1,0 +1,5 @@
+<library path="dashgo_pure_pursuit_controller">
+  <class type="dashgo_nav::PurePursuitController" base_class_type="nav2_core::Controller">
+    <description>Project 7: regulated pure pursuit from dashgo_ctrl_lib as a Nav2 controller.</description>
+  </class>
+</library>
